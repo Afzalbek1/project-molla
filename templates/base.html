@@ -1,0 +1,49 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}">
+<link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+
+<title>Molla Shop</title>
+
+</head>
+
+<body>
+
+<header>
+
+<nav>
+
+<a href="/">{% trans "Home" %}</a>
+<a href="/shop/">{% trans "Shop" %}</a>
+<a href="/blog/">{% trans "Blog" %}</a>
+<a href="/about/">{% trans "About" %}</a>
+<a href="/contact/">{% trans "Contact" %}</a>
+<form action="{% url 'set_language' %}" method="post">
+{% csrf_token %}
+<select name="language" onchange="this.form.submit()">
+
+<option value="en">English</option>
+<option value="uz">Uzbek</option>
+
+</select>
+</form>
+
+
+</nav>
+
+</header>
+
+{% block content %}
+
+{% endblock %}
+
+</body>
+</html>
